@@ -16,23 +16,50 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.7
+
+      - name: Use Google mirror for Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/mirror.gradle
+          import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+          def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2"
+
+          def patchRepos = { repos ->
+              repos.all { repo ->
+                  if (repo instanceof MavenArtifactRepository) {
+                      def u = repo.url?.toString() ?: ""
+                      if (u.startsWith("https://repo.maven.apache.org/maven2") || u.startsWith("https://repo1.maven.org/maven2")) {
+                          repo.setUrl(mirrorUrl)
+                      }
+                  }
+              }
+          }
+
+          beforeSettings { settings ->
+              patchRepos(settings.pluginManagement.repositories)
+              patchRepos(settings.dependencyResolutionManagement.repositories)
+          }
+
+          settingsEvaluated { settings ->
+              def mirror = settings.pluginManagement.repositories.maven { url = mirrorUrl }
+              settings.pluginManagement.repositories.remove(mirror)
+              settings.pluginManagement.repositories.addFirst(mirror)
+          }
+
+          allprojects {
+              patchRepos(buildscript.repositories)
+              patchRepos(repositories)
+          }
+          EOF
 
       - name: Unzip and Build Debug APK
         run: |
-          if [ ! -f "AutoTyperAndroid.zip" ]; then
-            echo "Файл AutoTyperAndroid.zip не найден в этой ветке! Список файлов:"
-            ls -la
-            exit 1
-          fi
-
           unzip -q AutoTyperAndroid.zip -d extracted
 
           SETTINGS_FILE=$(find extracted -maxdepth 4 \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -print -quit)
           if [ -z "$SETTINGS_FILE" ]; then
-            echo "Внутри архива не найден settings.gradle / settings.gradle.kts. Содержимое архива:"
-            find extracted -maxdepth 3
+            echo "Внутри архива не найден settings.gradle / settings.gradle.kts."
             exit 1
           fi
 
@@ -40,13 +67,9 @@ jobs:
           echo "Собираем проект из: $PROJECT_DIR"
           cd "$PROJECT_DIR"
 
-          if [ -f "./gradlew" ]; then
-            sed -i 's/\r$//' gradlew
-            chmod +x gradlew
-            ./gradlew assembleDebug --no-daemon
-          else
-            gradle assembleDebug --no-daemon
-          fi
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
