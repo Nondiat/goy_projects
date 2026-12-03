@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Unzip and Build Debug APK
+        run: |
+          if [ ! -f "AutoTyperAndroid.zip" ]; then
+            echo "Файл AutoTyperAndroid.zip не найден в этой ветке! Список файлов:"
+            ls -la
+            exit 1
+          fi
+
+          unzip -q AutoTyperAndroid.zip -d extracted
+
+          SETTINGS_FILE=$(find extracted -maxdepth 4 \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -print -quit)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "Внутри архива не найден settings.gradle / settings.gradle.kts. Содержимое архива:"
+            find extracted -maxdepth 3
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
+          echo "Собираем проект из: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+
+          if [ -f "./gradlew" ]; then
+            sed -i 's/\r$//' gradlew
+            chmod +x gradlew
+            ./gradlew assembleDebug --no-daemon
+          else
+            gradle assembleDebug --no-daemon
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoTyper-debug-apk
+          path: extracted/**/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
