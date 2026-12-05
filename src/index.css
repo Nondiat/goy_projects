@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Material Design 3 — Palette: Ocean (Default) */
+:root,
+:root[data-palette="ocean"] {
+  --md-surface: #f8f9fc;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f2f4f8;
+  --md-surface-container: #ebeef4;
+  --md-surface-container-high: #e4e8f0;
+  --md-surface-container-highest: #dce1eb;
+  --md-on-surface: #181c20;
+  --md-on-surface-variant: #44474e;
+  --md-outline: #74777f;
+  --md-outline-variant: #c4c6d0;
+  --md-primary: #1a5fc2;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d6e3ff;
+  --md-on-primary-container: #001b3e;
+  --md-secondary-container: #dae2f3;
+  --md-on-secondary-container: #131c2b;
+  --md-tertiary-container: #e8ddff;
+  --md-on-tertiary-container: #22143d;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+}
+
+.dark[data-palette="ocean"],
+.dark {
+  --md-surface: #111318;
+  --md-surface-container-lowest: #0c0e13;
+  --md-surface-container-low: #191c22;
+  --md-surface-container: #1d2027;
+  --md-surface-container-high: #272b33;
+  --md-surface-container-highest: #32363f;
+  --md-on-surface: #e2e2e9;
+  --md-on-surface-variant: #c4c6d0;
+  --md-outline: #8e9099;
+  --md-outline-variant: #44474e;
+  --md-primary: #a9c7ff;
+  --md-on-primary: #002f66;
+  --md-primary-container: #00468f;
+  --md-on-primary-container: #d6e3ff;
+  --md-secondary-container: #3a475c;
+  --md-on-secondary-container: #dae2f3;
+  --md-tertiary-container: #4f3d73;
+  --md-on-tertiary-container: #e8ddff;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+}
+
+/* Material Design 3 — Palette: Sage */
+:root[data-palette="sage"] {
+  --md-surface: #f7faf5;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f1f5ee;
+  --md-surface-container: #ebefe7;
+  --md-surface-container-high: #e4e9e0;
+  --md-surface-container-highest: #dde3d8;
+  --md-on-surface: #181d17;
+  --md-on-surface-variant: #424940;
+  --md-outline: #72796f;
+  --md-outline-variant: #c2c9bd;
+  --md-primary: #2d6a45;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #b0f1c3;
+  --md-on-primary-container: #00210f;
+  --md-secondary-container: #d6e8d7;
+  --md-on-secondary-container: #111f14;
+  --md-tertiary-container: #bcebf5;
+  --md-on-tertiary-container: #001f26;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+}
+
+.dark[data-palette="sage"] {
+  --md-surface: #101410;
+  --md-surface-container-lowest: #0b0f0b;
+  --md-surface-container-low: #181d18;
+  --md-surface-container: #1c211c;
+  --md-surface-container-high: #262b26;
+  --md-surface-container-highest: #313630;
+  --md-on-surface: #e0e4dc;
+  --md-on-surface-variant: #c2c9bd;
+  --md-outline: #8c9388;
+  --md-outline-variant: #424940;
+  --md-primary: #94d5a8;
+  --md-on-primary: #00391c;
+  --md-primary-container: #10522f;
+  --md-on-primary-container: #b0f1c3;
+  --md-secondary-container: #3a4b3d;
+  --md-on-secondary-container: #d6e8d7;
+  --md-tertiary-container: #204d57;
+  --md-on-tertiary-container: #bcebf5;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+}
+
+/* Material Design 3 — Palette: Terracotta */
+:root[data-palette="terracotta"] {
+  --md-surface: #fcf8f6;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f7f1ee;
+  --md-surface-container: #f1ebe7;
+  --md-surface-container-high: #eae3df;
+  --md-surface-container-highest: #e3dcd7;
+  --md-on-surface: #201a18;
+  --md-on-surface-variant: #52443e;
+  --md-outline: #85736c;
+  --md-outline-variant: #d7c2b9;
+  --md-primary: #9a4424;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #ffdbce;
+  --md-on-primary-container: #380d00;
+  --md-secondary-container: #f8ddd2;
+  --md-on-secondary-container: #2c160e;
+  --md-tertiary-container: #f2e1b6;
+  --md-on-tertiary-container: #231a00;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+}
+
+.dark[data-palette="terracotta"] {
+  --md-surface: #181210;
+  --md-surface-container-lowest: #120d0b;
+  --md-surface-container-low: #201a18;
+  --md-surface-container: #251e1c;
+  --md-surface-container-high: #302825;
+  --md-surface-container-highest: #3b3330;
+  --md-on-surface: #ede0db;
+  --md-on-surface-variant: #d7c2b9;
+  --md-outline: #a08d85;
+  --md-outline-variant: #52443e;
+  --md-primary: #ffb59a;
+  --md-on-primary: #5b1b00;
+  --md-primary-container: #7c2e0f;
+  --md-on-primary-container: #ffdbce;
+  --md-secondary-container: #5c4036;
+  --md-on-secondary-container: #f8ddd2;
+  --md-tertiary-container: #514521;
+  --md-on-tertiary-container: #f2e1b6;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+}
+
+/* Material Design 3 — Palette: Slate Violet */
+:root[data-palette="violet"] {
+  --md-surface: #faf8fc;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f4f2f8;
+  --md-surface-container: #eeebf3;
+  --md-surface-container-high: #e8e4ee;
+  --md-surface-container-highest: #e1dde8;
+  --md-on-surface: #1c1b20;
+  --md-on-surface-variant: #49464f;
+  --md-outline: #7a7680;
+  --md-outline-variant: #cac5d0;
+  --md-primary: #5d4ea8;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #e5deff;
+  --md-on-primary-container: #19075e;
+  --md-secondary-container: #e5dff2;
+  --md-on-secondary-container: #1d192b;
+  --md-tertiary-container: #ffd8e4;
+  --md-on-tertiary-container: #31111d;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+}
+
+.dark[data-palette="violet"] {
+  --md-surface: #131217;
+  --md-surface-container-lowest: #0e0d12;
+  --md-surface-container-low: #1c1b20;
+  --md-surface-container: #201f25;
+  --md-surface-container-high: #2b2930;
+  --md-surface-container-highest: #36343b;
+  --md-on-surface: #e6e1e9;
+  --md-on-surface-variant: #cac5d0;
+  --md-outline: #948f9a;
+  --md-outline-variant: #49464f;
+  --md-primary: #c8bfff;
+  --md-on-primary: #2f1f76;
+  --md-primary-container: #45368e;
+  --md-on-primary-container: #e5deff;
+  --md-secondary-container: #474359;
+  --md-on-secondary-container: #e5dff2;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd8e4;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--font-body);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* M3 State Layers & Subtle Transitions */
+.m3-ease {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom M3 Range Slider */
+input[type='range'].m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--md-surface-container-highest);
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type='range'].m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--md-primary);
+  cursor: pointer;
+  border: 3px solid var(--md-surface-container-lowest);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].m3-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* Hide scrollbars cleanly where horizontal filmstrips live */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
